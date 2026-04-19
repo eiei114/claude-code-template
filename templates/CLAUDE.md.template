@@ -1,0 +1,46 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code when working with code in this repository.
+
+## Repository Overview
+
+<!-- Describe your project here -->
+
+## Tech Stack
+
+| Item | Detail |
+|------|--------|
+| Language | _LANGUAGE_ |
+| Framework | _FRAMEWORK_ |
+| Package Manager | _PKG_MANAGER_ |
+| Testing | _TESTING_ |
+
+## Key Commands
+
+```bash
+# Build
+_BUILD_COMMAND_
+
+# Test
+_TEST_COMMAND_
+
+# Lint
+_LINT_COMMAND_
+```
+
+## Architecture
+
+<!-- Describe your architecture here -->
+
+## Rules Reference
+
+| Rule File | Content |
+|-----------|---------|
+| `language.md` | Language usage rules |
+| `session-bug-tracking.md` | Session management, bug tracking |
+| `branch-strategy.md` | Branch strategy, merge rules |
+| `todo-tracking.md` | TODO.md tracking rules |
+
+## Custom Notes
+
+Add project-specific notes here. This section is never auto-modified.
