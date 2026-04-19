@@ -6,8 +6,11 @@ Includes **42 generic skills**, **7 agents**, and **4 rules**.
 ## Quick Start
 
 ```bash
-# Option 1: Remote install (run from your project root)
+# Option 1: Remote install — macOS / Linux
 curl -fsSL https://raw.githubusercontent.com/eiei114/claude-code-template/main/install.sh | bash
+
+# Option 1: Remote install — Windows (PowerShell, requires WSL or Git Bash)
+Invoke-WebRequest -Uri "https://raw.githubusercontent.com/eiei114/claude-code-template/main/install.sh" -OutFile "install.sh"; bash install.sh
 
 # Option 2: Clone and run locally
 git clone https://github.com/eiei114/claude-code-template.git
