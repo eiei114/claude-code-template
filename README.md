@@ -1,7 +1,7 @@
 # claude-code-template
 
 A template repository for bootstrapping Claude Code configuration in any project.
-Includes **42 generic skills**, **7 agents**, **4 rules**, and **3 hooks**.
+Includes **42 generic skills**, **7 agents**, and **4 rules**.
 
 ## Quick Start
 
@@ -88,20 +88,12 @@ bash /path/to/claude-code-template/install.sh
 | todo-tracking.md | TODO.md tracking rules |
 | branch-strategy.md | Git branch strategy (feature/fix/develop/main) |
 
-### Hooks (3)
-
-| Hook | Trigger | Description |
-|------|---------|-------------|
-| error-to-codex.py | PostToolUse (Bash) | Detects errors, suggests Codex analysis |
-| log-cli-tools.py | PostToolUse (Bash) | Logs Codex/Gemini CLI interactions to JSONL |
-| plan-review-codex.py | PostToolUse (Write) | Auto-reviews plan files via Codex CLI |
-
 ### Templates (2)
 
 | Template | Description |
 |----------|-------------|
 | CLAUDE.md.template | Project CLAUDE.md skeleton with placeholders |
-| settings.json.template | Pre-configured hooks settings |
+| settings.json.template | Basic settings.json skeleton |
 
 ## Install Options
 
@@ -111,7 +103,6 @@ bash /path/to/claude-code-template/install.sh
 | `--skip-skills` | Skip skill installation |
 | `--skip-agents` | Skip agent installation |
 | `--skip-rules` | Skip rule installation |
-| `--skip-hooks` | Skip hook installation |
 | `--takt` | Run `npx create-takt-sdd --lang ja` after install |
 | `--takt-skills` | Install TAKT skills via `npx skills add j5ik2o/ai-tools` |
 
@@ -119,9 +110,7 @@ bash /path/to/claude-code-template/install.sh
 
 1. Edit `CLAUDE.md` to describe your project
 2. Customize `.claude/rules/` for your conventions
-3. Add project-specific error patterns to `.claude/hooks/error-to-codex.py`
-4. Update `.claude/hooks/plan-review-codex.py` review prompt for your tech stack
-5. Add project-specific rules (tech conventions, delegation patterns, etc.)
+3. Add project-specific rules (tech conventions, delegation patterns, etc.)
 
 ## Adding TAKT/SDD
 
@@ -146,11 +135,11 @@ Use `--force` to overwrite with the latest versions.
 
 ## External Dependencies (Optional)
 
-Some skills and hooks depend on external CLI tools:
+Some skills and agents depend on external CLI tools:
 
 | Tool | Used by | Install |
 |------|---------|---------|
-| Codex CLI | codex-debugger, codex-analyst, hooks | `codex` CLI |
+| Codex CLI | codex-debugger, codex-analyst | `codex` CLI |
 | Gemini CLI | gemini-researcher | `gemini` CLI |
 | Playwright MCP | playwright-tester | Playwright MCP server |
 

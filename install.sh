@@ -29,7 +29,6 @@ FORCE=false
 SKIP_SKILLS=false
 SKIP_AGENTS=false
 SKIP_RULES=false
-SKIP_HOOKS=false
 INSTALL_TAKT=false
 INSTALL_TAKT_SKILLS=false
 
@@ -39,11 +38,10 @@ for arg in "$@"; do
         --skip-skills)     SKIP_SKILLS=true ;;
         --skip-agents)     SKIP_AGENTS=true ;;
         --skip-rules)      SKIP_RULES=true ;;
-        --skip-hooks)      SKIP_HOOKS=true ;;
         --takt)            INSTALL_TAKT=true ;;
         --takt-skills)     INSTALL_TAKT_SKILLS=true ;;
         -h|--help)
-            echo "Usage: bash install.sh [--force] [--skip-skills] [--skip-agents] [--skip-rules] [--skip-hooks] [--takt] [--takt-skills]"
+            echo "Usage: bash install.sh [--force] [--skip-skills] [--skip-agents] [--skip-rules] [--takt] [--takt-skills]"
             exit 0
             ;;
     esac
@@ -84,7 +82,7 @@ copy_tree() {
 }
 
 # --- Create directory structure ---
-mkdir -p "${CLAUDE_DIR}"/{skills,agents,rules,hooks,logs,sessions,bugs}
+mkdir -p "${CLAUDE_DIR}"/{skills,agents,rules,logs,sessions,bugs}
 
 # --- Phase 1: Skills ---
 if [[ "${SKIP_SKILLS}" != true ]]; then
@@ -122,18 +120,7 @@ if [[ "${SKIP_RULES}" != true ]]; then
     done
 fi
 
-# --- Phase 4: Hooks ---
-if [[ "${SKIP_HOOKS}" != true ]]; then
-    echo ""
-    echo "=== Installing Hooks ==="
-    for hook_file in "${SOURCE_DIR}/hooks/"*.py; do
-        [[ -f "${hook_file}" ]] || continue
-        hook_name=$(basename "${hook_file}")
-        copy_tree "${hook_file}" "${CLAUDE_DIR}/hooks/${hook_name}" "hooks/${hook_name}"
-    done
-fi
-
-# --- Phase 5: Generate settings.json ---
+# --- Phase 4: Generate settings.json ---
 echo ""
 echo "=== Generating settings.json ==="
 if [[ ! -f "${CLAUDE_DIR}/settings.json" ]] || [[ "${FORCE}" == true ]]; then
@@ -144,7 +131,7 @@ else
     echo "  HINT: To add hook entries, see templates/settings.json.template"
 fi
 
-# --- Phase 6: Generate CLAUDE.md ---
+# --- Phase 5: Generate CLAUDE.md ---
 echo ""
 echo "=== Generating CLAUDE.md ==="
 if [[ ! -f "${TARGET_DIR}/CLAUDE.md" ]] || [[ "${FORCE}" == true ]]; then
@@ -154,7 +141,7 @@ else
     echo -e "  ${YELLOW}[SKIPPED]${NC} CLAUDE.md (already exists)"
 fi
 
-# --- Phase 7: Optional TAKT/SDD ---
+# --- Phase 6: Optional TAKT/SDD ---
 if [[ "${INSTALL_TAKT}" == true ]]; then
     echo ""
     echo "=== Installing TAKT/SDD ==="
@@ -193,5 +180,4 @@ echo ""
 echo "Next steps:"
 echo "  1. Edit CLAUDE.md to describe your project"
 echo "  2. Customize .claude/rules/ for your conventions"
-echo "  3. Add project-specific error patterns to .claude/hooks/error-to-codex.py"
-echo "  4. Run with --takt to add TAKT/SDD workflows"
+echo "  3. Run with --takt to add TAKT/SDD workflows"
